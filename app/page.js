@@ -142,18 +142,20 @@ export default function Home() {
                         {todo.todo}
                       </p>
                     </div>
-                    <button
-                      className="Delete-button"
-                      onClick={() =>
-                        setTodos(
-                          todos.filter(
-                            (Deletetodo) => Deletetodo.id !== todo.id
+                    {todo.status == "Completed" && (
+                      <button
+                        className="Delete-button"
+                        onClick={() =>
+                          setTodos(
+                            todos.filter(
+                              (Deletetodo) => Deletetodo.id !== todo.id
+                            )
                           )
-                        )
-                      }
-                    >
-                      Delete
-                    </button>
+                        }
+                      >
+                        Delete
+                      </button>
+                    )}
                   </div>
                 );
               })}
